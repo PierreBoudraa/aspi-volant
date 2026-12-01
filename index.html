@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1020">
+  <title>L'Aspi Volant · Chats contre Chiens</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐶</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="stage"><canvas id="game"></canvas></div>
+
+  <!-- Contrôles tactiles -->
+  <div id="touch" class="hidden">
+    <div id="t-zone"></div>
+    <div id="t-stick"><div id="t-knob"></div></div>
+    <div id="t-buttons">
+      <div class="tb inhale" data-btn="inhale">ASPIRER</div>
+      <div class="tb shoot" data-btn="shoot">TIRER</div>
+    </div>
+  </div>
+  <button id="btn-pause" class="icon-btn hidden" aria-label="Pause">II</button>
+
+  <!-- Écran titre -->
+  <div id="screen-title" class="screen">
+    <div class="logo">
+      <div class="l1">L'Aspi</div>
+      <div class="l2">Volant</div>
+      <div class="l3">Chats contre Chiens</div>
+    </div>
+    <p class="tag">Brutus enfourche l'aspirateur volant : il aspire les chats… et les recrache !</p>
+    <div class="buttons">
+      <button class="btn play" data-act="play">▶ JOUER</button>
+      <button class="btn blue" data-act="levels">NIVEAUX</button>
+    </div>
+    <div class="controls keys-only">
+      <span><b>Flèches / ZQSD</b> voler</span>
+      <span><b>X</b> tirer</span>
+      <span><b>C</b> (maintenu) aspirer</span>
+      <span><b>X</b> ou <b>C</b> recracher</span>
+      <span><b>P</b> pause · <b>M</b> son</span>
+    </div>
+    <div class="controls touch-only">
+      <span><b>Glisser à gauche</b> voler</span>
+      <span><b>TIRER</b> croquettes</span>
+      <span><b>ASPIRER</b> (maintenu), puis <b>TIRER</b> pour recracher</span>
+    </div>
+    <button class="icon-btn corner" data-act="mute" aria-label="Son">🔊</button>
+  </div>
+
+  <!-- Choix du niveau -->
+  <div id="screen-levels" class="screen hidden">
+    <h2>Choisis ton niveau</h2>
+    <div id="level-grid"></div>
+    <button class="btn grey" data-act="title">◀ RETOUR</button>
+  </div>
+
+  <!-- Pause -->
+  <div id="screen-pause" class="screen dim hidden">
+    <div class="box">
+      <h2>Pause</h2>
+      <button class="btn play" data-act="resume">REPRENDRE</button>
+      <button class="btn blue" data-act="restart">RECOMMENCER</button>
+      <button class="btn grey" data-act="levels">NIVEAUX</button>
+      <button class="btn grey small" data-act="mute">SON : <span class="mute-label">ON</span></button>
+    </div>
+  </div>
+
+  <!-- Fin de niveau -->
+  <div id="screen-end" class="screen dim hidden">
+    <div class="box end">
+      <h2 id="end-title">Bravo !</h2>
+      <div id="end-medal" class="medal"></div>
+      <div id="end-stats"></div>
+      <div id="end-unlock" class="unlock"></div>
+      <button class="btn play" data-act="next" id="btn-next">NIVEAU SUIVANT ▶</button>
+      <div class="pair">
+        <button class="btn blue" data-act="restart">REJOUER</button>
+        <button class="btn grey" data-act="levels">NIVEAUX</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading">Chargement…</div>
+
+  <script src="js/core.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/draw.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
